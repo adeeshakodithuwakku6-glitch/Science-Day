@@ -63,6 +63,84 @@
     body.shower-mode .host-app button { display: none !important; }
     body.shower-mode #round-video-play { display: block !important; }
     body.shower-mode #host-error:not(.hidden) { display: flex !important; }
+    /* The Shower account is a projection screen; give its lobby a dedicated welcome layout. */
+    body.shower-mode .host-app { max-width: 90rem; padding: clamp(1rem, 3vw, 2.75rem); }
+    body.shower-mode .host-header {
+      justify-content: center;
+      margin-bottom: clamp(1.5rem, 4vh, 3rem);
+      border: 0;
+      padding: 0;
+      text-align: center;
+    }
+    body.shower-mode .host-header > div { display: grid; justify-items: center; gap: .45rem; }
+    body.shower-mode .host-event-label { color: #a5f3fc; font-size: .76rem; letter-spacing: .3em; }
+    body.shower-mode .host-header h1 { font-size: clamp(1.5rem, 3vw, 2.4rem); letter-spacing: -.04em; }
+    body.shower-mode #lobby-screen { align-items: stretch; gap: clamp(1rem, 2.5vw, 2rem); }
+    body.shower-mode #lobby-screen > .host-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(66vh, 46rem);
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 2rem;
+      background: linear-gradient(145deg, #fff 0%, #f4f0ff 100%);
+      box-shadow: 0 30px 90px rgba(5,3,20,.35), inset 0 1px #fff;
+    }
+    body.shower-mode #lobby-screen > .host-card::before {
+      content: "YOU’RE INVITED";
+      align-self: center;
+      margin-bottom: 1.25rem;
+      border: 1px solid #ddd6fe;
+      border-radius: 999px;
+      background: #f5f3ff;
+      padding: .45rem .85rem;
+      color: #6d28d9;
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .2em;
+    }
+    body.shower-mode #lobby-screen > .host-glass {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(66vh, 46rem);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 2rem;
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.065));
+      box-shadow: 0 30px 90px rgba(5,3,20,.22), inset 0 1px rgba(255,255,255,.15);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      backdrop-filter: blur(14px);
+    }
+    body.shower-mode #lobby-screen > .host-glass h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+    body.shower-mode #player-list > div {
+      border-color: rgba(165,243,252,.25);
+      border-radius: 1rem;
+      background: linear-gradient(120deg, rgba(103,232,249,.16), rgba(167,139,250,.16));
+      padding: .85rem 1rem;
+      color: #fff;
+    }
+    body.shower-mode #player-list:empty::after {
+      content: "Your name will appear here";
+      grid-column: 1 / -1;
+      border: 1px dashed rgba(255,255,255,.24);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      color: #c4b5fd;
+      text-align: center;
+    }
+    body.shower-mode #host-error:not(.hidden) {
+      max-width: 48rem;
+      margin-inline: auto;
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 60px rgba(5,3,20,.28);
+    }
+    @media (max-width: 767px) {
+      body.shower-mode #lobby-screen { grid-template-columns: 1fr; }
+      body.shower-mode #lobby-screen > .host-card,
+      body.shower-mode #lobby-screen > .host-glass { min-height: auto; }
+    }
     @keyframes end-card-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   </style>
 </head>
